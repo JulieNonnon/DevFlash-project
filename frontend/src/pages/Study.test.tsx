@@ -2,7 +2,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-// import userEvent from "@testing-library/user-event";
+import userEvent from '@testing-library/user-event';
 
 import Study from './Study';
 
@@ -47,5 +47,22 @@ describe('Study', () => {
         name: 'Carte précédente',
       }),
     ).not.toBeInTheDocument();
+  });
+  it("affiche la carte suivante lorsque l'utilisateur clique sur Carte suivante", async () => {
+    const user = userEvent.setup();
+
+    render(<Study />);
+
+    const nextButton = screen.getByRole('button', {
+      name: 'Carte suivante',
+    });
+
+    await user.click(nextButton);
+
+    expect(
+      screen.getByText(
+        "Une méthode qui supprime le dernier élément d'un tableau et retourne cet élément.",
+      ),
+    ).toBeInTheDocument();
   });
 });
