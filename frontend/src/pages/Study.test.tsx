@@ -39,4 +39,13 @@ describe('Study', () => {
       ),
     ).toBeInTheDocument();
   });
+  it("n'affiche pas le bouton précédent sur la première carte", () => {
+    render(<Study />);
+
+    expect(
+      screen.queryByRole('button', {
+        name: 'Carte précédente',
+      }),
+    ).not.toBeInTheDocument();
+  });
 });
