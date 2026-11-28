@@ -65,4 +65,28 @@ describe('Study', () => {
       ),
     ).toBeInTheDocument();
   });
+  it('navigue vers Completion après avoir parcouru toutes les cartes', async () => {
+    const user = userEvent.setup();
+
+    render(<Study />);
+
+    const nextButton = screen.getByRole('button', {
+      name: 'Carte suivante',
+    });
+
+    // Carte 1 → Carte 2
+    await user.click(nextButton);
+
+    // Carte 2 → Carte 3
+    await user.click(nextButton);
+
+    // Carte 3 → Completion
+    await user.click(nextButton);
+
+    expect(mockNavigate).toHaveBeenCalledWith('/completion', {
+      state: {
+        cardCount: 3,
+      },
+    });
+  });
 });
