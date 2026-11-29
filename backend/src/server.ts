@@ -1,4 +1,5 @@
 import express from 'express';
+import { flashcards } from './data/flashcards';
 
 const app = express();
 
@@ -11,6 +12,10 @@ app.get('/api/health', (req, res) => {
   res.json({
     message: 'Server is running ✌️🙂.',
   });
+});
+
+app.get('/api/flashcards', (req, res) => {
+  res.json(flashcards);
 });
 
 app.listen(PORT, () => {
