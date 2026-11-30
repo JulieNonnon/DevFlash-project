@@ -17,14 +17,19 @@ app.get('/api/health', (req, res) => {
 app.get('/api/flashcards', (req, res) => {
   const category = req.query.category;
 
-  if (category) {
-    const filteredFlashcards = flashcards.filter((flashcard) => flashcard.category === category);
+  const limit = typeof req.query.limit === 'string' ? Number(req.query.limit) : undefined;
 
-    res.json(filteredFlashcards);
-    return;
+  let result = flashcards;
+
+  if (typeof category === 'string') {
+    result = result.filter((flashcard) => flashcard.category === category);
   }
 
-  res.json(flashcards);
+  if (limit !== undefined) {
+    result = result.slice(0, limit);
+  }
+
+  res.json(result);
 });
 
 app.listen(PORT, () => {
