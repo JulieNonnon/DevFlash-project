@@ -15,6 +15,15 @@ app.get('/api/health', (req, res) => {
 });
 
 app.get('/api/flashcards', (req, res) => {
+  const category = req.query.category;
+
+  if (category) {
+    const filteredFlashcards = flashcards.filter((flashcard) => flashcard.category === category);
+
+    res.json(filteredFlashcards);
+    return;
+  }
+
   res.json(flashcards);
 });
 
