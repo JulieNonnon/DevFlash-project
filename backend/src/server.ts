@@ -1,5 +1,5 @@
 import express from 'express';
-import { flashcards } from './data/flashcards';
+import flashcardRoutes from './routes/flashcardRoutes';
 
 const app = express();
 
@@ -14,23 +14,8 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.get('/api/flashcards', (req, res) => {
-  const category = req.query.category;
-
-  const limit = typeof req.query.limit === 'string' ? Number(req.query.limit) : undefined;
-
-  let result = flashcards;
-
-  if (typeof category === 'string') {
-    result = result.filter((flashcard) => flashcard.category === category);
-  }
-
-  if (limit !== undefined) {
-    result = result.slice(0, limit);
-  }
-
-  res.json(result);
-});
+// the server will use the flashcardRoutes for any requests that start with /api/flashcards, allowing the server to handle requests related to flashcards in a modular and organized way
+app.use('/api/flashcards', flashcardRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
