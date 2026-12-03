@@ -2,7 +2,7 @@
 -- DEVFLASH - Base de données PostgreSQL
 -- ============================================================
 
-CREATE DATABASE devflash_db;
+CREATE DATABASE devflash_project_db;
 
 
 -- ============================================================
