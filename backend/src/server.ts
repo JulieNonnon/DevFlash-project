@@ -1,7 +1,11 @@
 import express from 'express';
 import flashcardRoutes from './routes/flashcardRoutes';
+import 'dotenv/config';
 
 const app = express();
+
+console.log('DB_HOST :', process.env.DB_HOST);
+console.log('DB_NAME :', process.env.DB_NAME);
 
 const PORT = process.env.PORT || 3000;
 
